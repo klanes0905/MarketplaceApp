@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MarketplaceApp.Views.EditListingPage"
+             Title="Edit Listing"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Label Text="Edit your listing"
+                   FontSize="25"
+                   FontFamily="OpenSansSemibold"/>
+
+            <Label Text="Update your product information below."
+                   TextColor="{StaticResource TextSecondary}"/>
+
+            <Label Text="Product name"/>
+            <Entry x:Name="ProductNameEntry"
+                   Placeholder="Enter product name"
+                   BackgroundColor="White"/>
+
+            <Label Text="Description"/>
+            <Editor x:Name="DescriptionEditor"
+                    Placeholder="Describe your product"
+                    AutoSize="TextChanges"
+                    BackgroundColor="White"
+                    HeightRequest="110"/>
+
+            <Label Text="Price (₱)"/>
+            <Entry x:Name="PriceEntry"
+                   Placeholder="Enter price"
+                   Keyboard="Numeric"
+                   BackgroundColor="White"/>
+
+            <Label Text="Category"/>
+            <Entry x:Name="CategoryEntry"
+                   Placeholder="Enter category"
+                   BackgroundColor="White"/>
+
+            <Label Text="Image URL"/>
+            <Entry x:Name="ImageUrlEntry"
+                   Placeholder="Enter image URL"
+                   Keyboard="Url"
+                   BackgroundColor="White"/>
+
+            <Label Text="Listing status"/>
+            <Picker x:Name="StatusPicker"
+                    Title="Select status"
+                    BackgroundColor="White"
+                    TitleColor="Black">
+                <Picker.Items>
+                    <x:String>Available</x:String>
+                    <x:String>Sold</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label x:Name="EditStatusLabel"
+                   TextColor="#D64545"
+                   FontSize="12"
+                   IsVisible="False"/>
+
+            <Button x:Name="SaveButton"
+                    Text="Save Changes"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    Clicked="OnSaveClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

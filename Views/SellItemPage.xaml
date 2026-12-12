@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MarketplaceApp.Views.SellItemPage"
+             Title="Sell an item"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="13">
+
+            <Label Text="List an item"
+                   FontSize="26"
+                   FontFamily="OpenSansSemibold"/>
+
+            <Label Text="Add the details buyers need to know."
+                   TextColor="{StaticResource TextSecondary}"/>
+
+            <Border BackgroundColor="White"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="14">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Product name"
+                           FontFamily="OpenSansSemibold"
+                           FontSize="13"/>
+                    <Entry x:Name="NameEntry"
+                           Placeholder="e.g. Wireless headphones"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="14">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Description"
+                           FontFamily="OpenSansSemibold"
+                           FontSize="13"/>
+                    <Editor x:Name="DescriptionEditor"
+                            Placeholder="Describe the item's condition and details..."
+                            AutoSize="TextChanges"
+                            MinimumHeightRequest="90"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="14">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Price (₱)"
+                           FontFamily="OpenSansSemibold"
+                           FontSize="13"/>
+                    <Entry x:Name="PriceEntry"
+                           Placeholder="0.00"
+                           Keyboard="Numeric"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="14">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Category"
+                           FontFamily="OpenSansSemibold"
+                           FontSize="13"/>
+                    <Picker x:Name="CategoryPicker"
+                            Title="Choose a category"
+                            TextColor="Black" BackgroundColor="LightGray">
+                        <Picker.Items>
+                            <x:String>Electronics</x:String>
+                            <x:String>Fashion</x:String>
+                            <x:String>Home</x:String>
+                            <x:String>Sports</x:String>
+                            <x:String>Books</x:String>
+                            <x:String>Other</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Product Images -->
+            <Border BackgroundColor="White"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="14">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Product images"
+                           FontFamily="OpenSansSemibold"
+                           FontSize="13"/>
+
+                    <Label x:Name="ImageCountLabel"
+                           Text="0 of 10 images selected"
+                           FontSize="12"
+                           TextColor="{StaticResource TextSecondary}"/>
+
+                    <Button x:Name="SelectImagesButton"
+                            Text="＋ Select images"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            Clicked="OnSelectImagesClicked"/>
+
+                    <CollectionView x:Name="ImageCollection"
+                                    ItemsLayout="HorizontalList"
+                                    HeightRequest="120"
+                                    SelectionMode="None">
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid WidthRequest="105"
+                                      HeightRequest="110"
+                                      Margin="0,0,8,0">
+
+                                    <Border Stroke="{StaticResource BorderColor}"
+                                            StrokeShape="RoundRectangle 10"
+                                            Padding="0">
+                                        <Image Source="{Binding Preview}"
+                                               Aspect="AspectFit"/>
+                                    </Border>
+
+                                    <Button Text="×"
+                                            WidthRequest="30"
+                                            HeightRequest="30"
+                                            Padding="0"
+                                            CornerRadius="15"
+                                            FontSize="16"
+                                            BackgroundColor="#D64545"
+                                            TextColor="White"
+                                            HorizontalOptions="End"
+                                            VerticalOptions="Start"
+                                            Clicked="OnRemoveImageClicked"/>
+
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Label Text="Select up to 10 photos from your device. Images will upload automatically when you publish."
+                           FontSize="11"
+                           TextColor="{StaticResource TextSecondary}"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="StatusLabel"
+                   FontSize="12"
+                   TextColor="#D64545"
+                   IsVisible="False"/>
+
+            <Button x:Name="PublishButton"
+                    Text="Publish listing"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    Clicked="OnPublishClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

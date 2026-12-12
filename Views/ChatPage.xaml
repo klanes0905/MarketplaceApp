@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MarketplaceApp.Views.ChatPage"
+             Title="Conversation"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <Grid Padding="14" RowDefinitions="Auto,*,Auto"
+          RowSpacing="10">
+
+        <Border BackgroundColor="White"
+                Stroke="{StaticResource BorderColor}"
+                StrokeShape="RoundRectangle 14"
+                Padding="12">
+
+            <VerticalStackLayout Spacing="3">
+                <Label x:Name="ChatSellerName"
+                       FontSize="17"
+                       FontFamily="OpenSansSemibold"/>
+
+                <Label x:Name="ChatProductName"
+                       FontSize="12"
+                       TextColor="{StaticResource TextSecondary}"/>
+            </VerticalStackLayout>
+
+        </Border>
+
+        <RefreshView x:Name="MessagesRefreshView"
+                     Grid.Row="1"
+                     Refreshing="OnRefresh">
+
+            <CollectionView x:Name="MessagesView"
+                            SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center"
+                                         Padding="20"
+                                         Spacing="8">
+                        <Label Text="Start the conversation!"
+                               FontSize="18"
+                               HorizontalTextAlignment="Center"/>
+                        <Label Text="Send a message to discuss this product."
+                               FontSize="13"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="White"
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="12"
+                                Margin="3,5">
+
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding SenderName}"
+                                       FontSize="11"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="{StaticResource Primary}"/>
+
+                                <Label Text="{Binding Text}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource TextPrimary}"/>
+                            </VerticalStackLayout>
+
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+        </RefreshView>
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="8">
+
+            <Border BackgroundColor="White"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="12,0">
+
+                <Entry x:Name="MessageEntry"
+                       Placeholder="Write a message..."
+                       ReturnType="Send"
+                       Completed="OnSendCompleted"/>
+            </Border>
+
+            <Button Grid.Column="1"
+                    x:Name="SendButton"
+                    Text="Send"
+                    Padding="16,0"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    Clicked="OnSendClicked"/>
+
+        </Grid>
+
+    </Grid>
+</ContentPage>

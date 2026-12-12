@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MarketplaceApp.Models"
+             x:Class="MarketplaceApp.Views.HomePage"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <VerticalStackLayout Padding="20,18,20,10" Spacing="14">
+
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Spacing="1">
+                    <Label Text="Good finds start here"
+                           FontSize="12"
+                           TextColor="{StaticResource TextSecondary}"/>
+                    <Label Text="Discover"
+                           FontSize="27"
+                           FontFamily="OpenSansSemibold"/>
+                </VerticalStackLayout>
+
+                <Border Grid.Column="1"
+                        WidthRequest="44"
+                        HeightRequest="44"
+                        BackgroundColor="White"
+                        Stroke="{StaticResource BorderColor}"
+                        StrokeShape="RoundRectangle 14">
+                    <Label Text="♡"
+                           FontSize="25"
+                           TextColor="{StaticResource Primary}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Border>
+            </Grid>
+
+            <Border BackgroundColor="White"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="13,1">
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Text="⌕"
+                           FontSize="25"
+                           TextColor="{StaticResource TextSecondary}"
+                           VerticalOptions="Center"/>
+
+                    <Entry x:Name="SearchEntry"
+                           Grid.Column="1"
+                           Placeholder="Search products..."
+                           TextChanged="OnSearchChanged"/>
+                </Grid>
+            </Border>
+
+            <Label Text="Popular categories"
+                   FontSize="16"
+                   FontFamily="OpenSansSemibold"/>
+
+            <HorizontalStackLayout Spacing="9">
+                <Button Text="All"
+                        Padding="18,0"
+                        HeightRequest="38"
+                        CornerRadius="19"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        Clicked="OnCategoryClicked"/>
+
+                <Button Text="Electronics"
+                        Padding="14,0"
+                        HeightRequest="38"
+                        CornerRadius="19"
+                        BackgroundColor="White"
+                        TextColor="{StaticResource TextPrimary}"
+                        Clicked="OnCategoryClicked"/>
+
+                <Button Text="Fashion"
+                        Padding="14,0"
+                        HeightRequest="38"
+                        CornerRadius="19"
+                        BackgroundColor="White"
+                        TextColor="{StaticResource TextPrimary}"
+                        Clicked="OnCategoryClicked"/>
+
+                <Button Text="Home"
+                        Padding="14,0"
+                        HeightRequest="38"
+                        CornerRadius="19"
+                        BackgroundColor="White"
+                        TextColor="{StaticResource TextPrimary}"
+                        Clicked="OnCategoryClicked"/>
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Recently listed"
+                       FontSize="18"
+                       FontFamily="OpenSansSemibold"/>
+
+                <Label Grid.Column="1"
+                       Text="See all"
+                       TextColor="{StaticResource Primary}"
+                       FontSize="12"
+                       VerticalOptions="Center"/>
+            </Grid>
+
+        </VerticalStackLayout>
+
+        <CollectionView x:Name="ProductsView"
+                        Grid.Row="1"
+                        Margin="14,0"
+                        ItemsLayout="VerticalGrid, 2"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="24"
+                                     Spacing="8"
+                                     HorizontalOptions="Center">
+
+                    <Label Text="No products yet"
+                           FontSize="18"
+                           FontFamily="OpenSansSemibold"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="Be the first to list something for sale."
+                           TextColor="{StaticResource TextSecondary}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border Margin="5"
+                            BackgroundColor="White"
+                            Stroke="{StaticResource BorderColor}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="0">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="OnProductTapped"/>
+                        </Border.GestureRecognizers>
+
+                        <Grid RowDefinitions="150,Auto">
+
+                            <Image Source="{Binding ImageUrl}"
+                                   Aspect="AspectFit"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Fill"/>
+
+                            <VerticalStackLayout Grid.Row="1"
+                                                 Padding="11"
+                                                 Spacing="4">
+
+                                <Label Text="{Binding ProductName}"
+                                       FontSize="14"
+                                       FontFamily="OpenSansSemibold"
+                                       LineBreakMode="TailTruncation"/>
+
+                                <Label Text="{Binding FormattedPrice}"
+                                       FontSize="16"
+                                       TextColor="{StaticResource Primary}"
+                                       FontFamily="OpenSansSemibold"/>
+
+                                <Label Text="{Binding Category}"
+                                       FontSize="11"
+                                       TextColor="{StaticResource TextSecondary}"/>
+
+                                <Label Text="View details →"
+                                       FontSize="11"
+                                       TextColor="{StaticResource Primary}"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

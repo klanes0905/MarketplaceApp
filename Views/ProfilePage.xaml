@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MarketplaceApp.Views.ProfilePage"
+             Title="Profile"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22" Spacing="16">
+
+            <Label Text="Your account"
+                   FontSize="26"
+                   FontFamily="OpenSansSemibold"/>
+
+            <Border BackgroundColor="White"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="13">
+
+                    <Label Text="Account information"
+                           FontSize="17"
+                           FontFamily="OpenSansSemibold"/>
+
+                    <Label Text="Nickname"
+                           FontSize="12"
+                           TextColor="{StaticResource TextSecondary}"/>
+
+                    <Label x:Name="NicknameLabel"
+                           Text="Marketplace User"
+                           FontSize="20"
+                           FontFamily="OpenSansSemibold"/>
+
+                    <Button Text="Edit Nickname"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            Clicked="OnEditNicknameClicked"/>
+
+                    <BoxView HeightRequest="1"
+                             BackgroundColor="{StaticResource BorderColor}"/>
+
+                    <Label Text="Email address"
+                           FontSize="12"
+                           TextColor="{StaticResource TextSecondary}"/>
+
+                    <Label x:Name="EmailLabel"
+                           FontSize="14"/>
+
+                    <Label Text="User ID"
+                           FontSize="12"
+                           TextColor="{StaticResource TextSecondary}"/>
+
+                    <Label x:Name="UserIdLabel"
+                           FontSize="11"
+                           TextColor="{StaticResource TextSecondary}"/>
+
+                    <Label Text="Member since"
+                           FontSize="12"
+                           TextColor="{StaticResource TextSecondary}"/>
+
+                    <Label x:Name="DateJoinedLabel"
+                           FontSize="14"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Sign out"
+                    BackgroundColor="White"
+                    TextColor="#D64545"
+                    BorderColor="{StaticResource BorderColor}"
+                    BorderWidth="1"
+                    Clicked="OnLogoutClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

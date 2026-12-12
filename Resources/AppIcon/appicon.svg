@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="512"
+     height="512"
+     viewBox="0 0 512 512">
+	<rect width="512" height="512" rx="90" fill="#2563EB"/>
+	<text x="256"
+          y="330"
+          font-size="260"
+          font-family="Arial"
+          font-weight="bold"
+          text-anchor="middle"
+          fill="#FFFFFF">M</text>
+</svg>

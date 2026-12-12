@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MarketplaceApp.Views.MyListingsPage"
+             Title="My Listings"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <Grid Padding="20" RowDefinitions="Auto,Auto,*">
+
+        <Label Text="My Listings"
+               FontSize="26"
+               FontFamily="OpenSansSemibold"/>
+
+        <Label Grid.Row="1"
+               Text="Manage the products you have posted."
+               TextColor="{StaticResource TextSecondary}"
+               Margin="0,5,0,18"/>
+
+        <RefreshView Grid.Row="2"
+                     x:Name="ListingsRefreshView"
+                     Refreshing="OnRefresh">
+
+            <CollectionView x:Name="ListingsView"
+                            SelectionMode="Single"
+                            SelectionChanged="OnListingSelected">
+
+                <CollectionView.EmptyView>
+                    <Border BackgroundColor="White"
+                            Stroke="{StaticResource BorderColor}"
+                            StrokeShape="RoundRectangle 18"
+                            Padding="25"
+                            Margin="0,10,0,0">
+
+                        <VerticalStackLayout Spacing="8"
+                                             HorizontalOptions="Center"
+                                             VerticalOptions="Center">
+
+                            <Label Text="No listings yet"
+                                   FontSize="18"
+                                   FontFamily="OpenSansSemibold"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="Products you post will appear here."
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+                    </Border>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="White"
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="12"
+                                Margin="0,0,0,12">
+
+                            <Grid ColumnDefinitions="95,*"
+                                  ColumnSpacing="13">
+
+                                <Border StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 12"
+                                        HeightRequest="95"
+                                        WidthRequest="95">
+
+                                    <Image Source="{Binding ImageUrl}"
+                                           Aspect="AspectFill"/>
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="5"
+                                                     VerticalOptions="Center">
+
+                                    <Label Text="{Binding ProductName}"
+                                           FontSize="16"
+                                           FontFamily="OpenSansSemibold"
+                                           LineBreakMode="TailTruncation"/>
+
+                                    <Label Text="{Binding FormattedPrice}"
+                                           FontSize="15"
+                                           TextColor="{StaticResource Primary}"
+                                           FontFamily="OpenSansSemibold"/>
+
+                                    <Label Text="{Binding Category}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource TextSecondary}"/>
+
+                                    <Label Text="{Binding Status}"
+                                           FontSize="12"
+                                           TextColor="{Binding StatusColor}"/>
+
+                                    <Label Text="Tap to edit listing"
+                                           FontSize="11"
+                                           TextColor="{StaticResource TextSecondary}"/>
+                                    <Button Text="Delete listing"
+                                            BackgroundColor="#D64545"
+                                            TextColor="White"
+                                            FontSize="12"
+                                            HeightRequest="38"
+                                            CornerRadius="10"
+                                            Clicked="OnDeleteListingClicked"/>
+
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+</ContentPage>

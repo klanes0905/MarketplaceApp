@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MarketplaceApp.Views.RegisterPage"
+             Title="Create account" BackgroundColor="{StaticResource PageBackground}">
+    <ScrollView>
+        <VerticalStackLayout Padding="26,28" Spacing="14">
+            <Label Text="Join Marketly" FontSize="29" FontFamily="OpenSansSemibold"/>
+            <Label Text="Create an account to start buying and selling."
+                   TextColor="{StaticResource TextSecondary}" Margin="0,0,0,12"/>
+            <Label Text="Your name" FontSize="13" FontFamily="OpenSansSemibold"/>
+            <Border BackgroundColor="White" Stroke="{StaticResource BorderColor}"
+                    StrokeShape="RoundRectangle 14" Padding="14,2">
+                <Entry x:Name="NameEntry" Placeholder="Enter your name"/>
+            </Border>
+            <Label Text="Email address" FontSize="13" FontFamily="OpenSansSemibold"/>
+            <Border BackgroundColor="White" Stroke="{StaticResource BorderColor}"
+                    StrokeShape="RoundRectangle 14" Padding="14,2">
+                <Entry x:Name="EmailEntry" Placeholder="you@example.com" Keyboard="Email"/>
+            </Border>
+            <Label Text="Password" FontSize="13" FontFamily="OpenSansSemibold"/>
+            <Border BackgroundColor="White" Stroke="{StaticResource BorderColor}"
+                    StrokeShape="RoundRectangle 14" Padding="14,2">
+                <Entry x:Name="PasswordEntry" Placeholder="At least 6 characters" IsPassword="True"/>
+            </Border>
+            <Label x:Name="ErrorLabel" TextColor="#D64545" FontSize="12" IsVisible="False"/>
+            <Button x:Name="CreateButton" Text="Create account" TextColor="White"
+                    BackgroundColor="{StaticResource Primary}" Clicked="OnCreateClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
