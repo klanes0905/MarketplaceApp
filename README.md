@@ -35,21 +35,65 @@ Use the exact database URL shown in Firebase. Some projects use `firebaseio.com`
 These are development rules, not a complete production ruleset. They let authenticated users read listings and write their own user record and product listings. They do not yet validate every field or implement chat access rules.
 
 ```json
+
 {
   "rules": {
-    ".read": "auth != null",
-    "Users": {
+    "users": {
       "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid"
       }
     },
-    "Products": {
+
+    "products": {
+      ".read": true,
       "$productId": {
-        ".write": "auth != null && ((!data.exists() && newData.child('sellerId').val() === auth.uid) || (data.exists() && data.child('sellerId').val() === auth.uid))"
+        ".write": "auth != null && ((!data.exists() && newData.child('sellerId').val() === auth.uid) || (data.exists() && data.child('sellerId').val() === auth.uid && (!newData.exists() || newData.child('sellerId').val() === auth.uid)))"
+      }
+    },
+
+    "conversations": {
+      "$conversationId": {
+        ".read": "auth != null && (data.child('buyerId').val() === auth.uid || data.child('sellerId').val() === auth.uid)",
+
+        ".write": "auth != null && !data.exists() && newData.child('buyerId').val() === auth.uid && newData.child('sellerId').val() !== auth.uid && root.child('products').child(newData.child('productId').val()).child('sellerId').val() === newData.child('sellerId').val() && root.child('products').child(newData.child('productId').val()).child('status').val() === 'Available'",
+
+        ".validate": "newData.hasChildren(['buyerId', 'sellerId', 'productId', 'productName'])",
+
+        "LastMessage": {
+          ".write": "auth != null && (root.child('conversations').child($conversationId).child('buyerId').val() === auth.uid || root.child('conversations').child($conversationId).child('sellerId').val() === auth.uid)",
+          ".validate": "newData.isString()"
+        },
+
+        "UpdatedAt": {
+          ".write": "auth != null && (root.child('conversations').child($conversationId).child('buyerId').val() === auth.uid || root.child('conversations').child($conversationId).child('sellerId').val() === auth.uid)",
+          ".validate": "newData.isNumber()"
+        },
+
+        "messages": {
+          "$messageId": {
+            ".write": "auth != null && !data.exists() && (root.child('conversations').child($conversationId).child('buyerId').val() === auth.uid || root.child('conversations').child($conversationId).child('sellerId').val() === auth.uid) && newData.child('senderId').val() === auth.uid",
+
+            ".validate": "newData.hasChildren(['senderId', 'senderName', 'text', 'timestamp']) && newData.child('senderId').isString() && newData.child('senderName').isString() && newData.child('text').isString() && newData.child('timestamp').isNumber()"
+          }
+        }
+      }
+    },
+
+    "userConversations": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+
+        "$conversationId": {
+          ".write": "auth != null && root.child('conversations').child($conversationId).exists() && ($uid === root.child('conversations').child($conversationId).child('buyerId').val() || $uid === root.child('conversations').child($conversationId).child('sellerId').val()) && (auth.uid === root.child('conversations').child($conversationId).child('buyerId').val() || auth.uid === root.child('conversations').child($conversationId).child('sellerId').val())",
+
+          ".validate": "newData.child('buyerId').val() === root.child('conversations').child($conversationId).child('buyerId').val() && newData.child('sellerId').val() === root.child('conversations').child($conversationId).child('sellerId').val()"
+        }
       }
     }
   }
 }
+
 ```
 
 Do not use open rules such as `".read": true` or `".write": true` in a deployed application. Validate allowed fields, prices, ownership, and chat participants before production.
