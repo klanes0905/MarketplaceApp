@@ -4,36 +4,39 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:MarketplaceApp.Views"
     x:Class="MarketplaceApp.AppShell"
-    FlyoutBehavior="Disabled">
+    FlyoutBehavior="Disabled"
+    Shell.TabBarBackgroundColor="White"
+    Shell.TabBarForegroundColor="#5B5CE2"
+    Shell.TabBarUnselectedColor="#9293A5"
+    Shell.TabBarTitleColor="#5B5CE2">
 
     <TabBar>
 
-        <Tab Title="Home">
+        <Tab Title="Home" Icon="home.png">
             <ShellContent
                 Route="home"
                 ContentTemplate="{DataTemplate views:HomePage}" />
         </Tab>
 
-        <Tab Title="Sell">
+        <Tab Title="Sell" Icon="circle.png">
             <ShellContent
                 Route="sell"
                 ContentTemplate="{DataTemplate views:SellItemPage}" />
         </Tab>
 
-        <!-- NEW: My Listings -->
-        <Tab Title="My Listings">
+        <Tab Title="Listings" Icon="list.png">
             <ShellContent
                 Route="mylistings"
                 ContentTemplate="{DataTemplate views:MyListingsPage}" />
         </Tab>
 
-        <Tab Title="Messages">
+        <Tab Title="Messages" Icon="messenger.png">
             <ShellContent
                 Route="messages"
                 ContentTemplate="{DataTemplate views:MessagesPage}" />
         </Tab>
 
-        <Tab Title="Profile">
+        <Tab Title="Profile" Icon="user.png">
             <ShellContent
                 Route="profile"
                 ContentTemplate="{DataTemplate views:ProfilePage}" />

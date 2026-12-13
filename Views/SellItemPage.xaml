@@ -67,7 +67,7 @@
                            FontSize="13"/>
                     <Picker x:Name="CategoryPicker"
                             Title="Choose a category"
-                            TextColor="Black" BackgroundColor="LightGray">
+                            TextColor="Black">
                         <Picker.Items>
                             <x:String>Electronics</x:String>
                             <x:String>Fashion</x:String>
