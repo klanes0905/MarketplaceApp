@@ -1,4 +1,4 @@
-# Marketly – .NET MAUI + Firebase Marketplace
+# Marketly – .NET MAUI + Firebase Marketplace + Cloudinary
 
 Marketly is a cross-platform marketplace application built using **.NET MAUI, C#, XAML, Firebase Authentication, Firebase Realtime Database, and Cloudinary**.
 
