@@ -2,6 +2,8 @@
 
 public static class CloudinaryConfig
 {
-    public const string CloudName = "rhz3aaz8";
-    public const string UploadPreset = "marketly_upload";
+    //Get your Cloudname in your account
+    //Create a preset in cloudinary and name it however you like
+    public const string CloudName = "";
+    public const string UploadPreset = "";
 }
