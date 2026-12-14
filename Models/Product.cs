@@ -12,14 +12,10 @@ public class Product
 
     public string Category { get; set; } = "Other";
 
-    // Keep this for compatibility with older listings.
-    // It will contain the first product image.
     public string ImageUrl { get; set; } = "";
 
-    // New: supports up to 10 product image URLs.
     public List<string> ImageUrls { get; set; } = [];
 
-    // Cloudinary public IDs for permanent image deletion.
     public List<string> ImagePublicIds { get; set; } = [];
 
     public string SellerId { get; set; } = "";
