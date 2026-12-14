@@ -215,8 +215,8 @@ Marketly uses Cloudinary to host product images instead of Firebase Storage.
 
 ### Configuration
 
-- Cloud Name: `kland`
-- Upload Preset: `marketly_upload`
+- Cloud Name: `(Based on your accounts cloud name)`
+- Upload Preset: `(Based on created preset name)`
 - Upload Mode: Unsigned Upload
 
 Configure the Cloudinary settings in the application's image upload service.
